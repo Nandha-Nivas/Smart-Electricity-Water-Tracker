@@ -1,0 +1,12 @@
+
+# Compiled Java files
+bin/
+*.class
+sources.txt
+
+# Local database and configuration
+db.properties
+*.db
+
+# Log files
+*.log
