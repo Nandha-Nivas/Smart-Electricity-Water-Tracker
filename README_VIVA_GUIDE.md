@@ -18,9 +18,7 @@ A clean, simple JavaFX + MySQL/SQLite desktop application covering **all 5 Advan
 
 ---
 
-## Mapping to All 5 Advanced Java Units (Viva & Descriptive Test Guide)
-
-### Unit 1 – OOP and Java Fundamentals
+### OOP and Java Fundamentals
 - **Interface (`Billable`)**: `src/tracker/model/Billable.java`
   - Declares `calculateBill(double units)` and `getUnitName()`.
 - **Abstract Class (`Utility`)**: `src/tracker/model/Utility.java`
@@ -31,7 +29,7 @@ A clean, simple JavaFX + MySQL/SQLite desktop application covering **all 5 Advan
 - **Encapsulation**:
   - `User`, `MeterReading`, and `UtilityBill` use `private` fields, constructors, and getters/setters.
 
-### Unit 2 – Polymorphism and Exception Handling
+### Polymorphism and Exception Handling
 - **Method Overriding (Dynamic Method Dispatch)**:
   - `ElectricityUtility.calculateBill(double units)` and `WaterUtility.calculateBill(double units)` override `Utility.calculateBill(...)` with separate slab tariffs.
   - `ElectricityReading.getExtraDetails()` and `WaterReading.getExtraDetails()` override `MeterReading.getExtraDetails()`.
@@ -44,7 +42,7 @@ A clean, simple JavaFX + MySQL/SQLite desktop application covering **all 5 Advan
   - `InvalidReadingException` (`src/tracker/exception/InvalidReadingException.java`) catches negative values, `current < previous`, invalid month format (`YYYY-MM`), and empty inputs using `try-catch`.
   - `DatabaseException` (`src/tracker/exception/DatabaseException.java`) wraps JDBC `SQLException` errors cleanly.
 
-### Unit 3 – Advanced Java Programming (Multithreading, Synchronization, Events, File I/O)
+### Advanced Java Programming (Multithreading, Synchronization, Events, File I/O)
 - **Multithreading**:
   - `ReportAndAnalysisTask.java` spawns background `Thread` workers (`runMonthlyAnalysisInBackground`, `exportReportToFile`, `exportReadingsToCsv`) and updates the JavaFX UI safely using `Platform.runLater(...)`.
 - **Synchronization**:
@@ -55,7 +53,7 @@ A clean, simple JavaFX + MySQL/SQLite desktop application covering **all 5 Advan
 - **Event Handling**:
   - `MainApp.java` attaches event handlers to `Button`, `MenuItem`, `ComboBox`, `DatePicker`, and `TableView` selection listeners.
 
-### Unit 4 – Database and Collections
+### Database and Collections
 - **JDBC & Rich SQL Operations**:
   - `DatabaseConnection.java` manages MySQL & SQLite connections via `DriverManager` and `db.properties`.
   - `UtilityDao.java` performs full CRUD (`INSERT`, `UPDATE`, `DELETE`, `SELECT`), dynamic search/filtering (`LIKE`), bill payment status toggles, tariff slab updates, and `GROUP BY` / `SUM` aggregations across `users`, `tariff_rates`, `meter_readings`, and `utility_bills`.
@@ -64,7 +62,7 @@ A clean, simple JavaFX + MySQL/SQLite desktop application covering **all 5 Advan
   - `HashMap<String, Double>` for month-wise consumption (`getMonthlyUsageMap`) and category cost split (`getCategoryCostMap`).
   - `Collections.sort(...)` (using `Comparable<MeterReading>` and month strings) and `Collections.max(...)` (to find the peak single reading).
 
-### Unit 5 – Generics and JavaFX GUI
+### Generics and JavaFX GUI
 - **Generics**:
   - `Repository<T>` (`src/tracker/dao/Repository.java`) is a generic CRUD interface implemented as `public class UtilityDao implements Repository<MeterReading>`.
 - **JavaFX Controls & Charts**:
